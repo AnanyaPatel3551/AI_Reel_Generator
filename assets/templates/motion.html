@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:"Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic}
+@font-face{font-family:"Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-style:normal}
+@font-face{font-family:"Heavy";src:url(fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-800-normal.woff2) format("woff2");font-weight:800}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-900-normal.woff2) format("woff2");font-weight:900}
+:root{--y:#FFD23F;--b:#3A86FF;--deep:#1F3FD1;--ink:#0B0F1A;--paper:#F3F2EE;--org:#FF9F1C}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;color:var(--ink);font-family:"Inter"}
+#bg{position:absolute;inset:0;background:var(--paper)}
+#grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);background-size:90px 90px}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.brand{position:absolute;top:232px;left:60px;font:800 26px "Inter";letter-spacing:.16em;color:var(--ink);display:flex;gap:12px;align-items:center}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--b)}
+.scene{position:absolute;left:0;top:300px;width:1080px;height:1100px;opacity:0}
+.c{position:absolute;left:0;width:100%;text-align:center;white-space:nowrap}
+.serif{font-family:"Serif";font-style:italic;font-weight:400}
+.heavy{font-family:"Heavy";text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+.geo{font-family:"Inter";font-weight:900;letter-spacing:-.03em}
+.blue{color:var(--deep)} .yl{color:var(--y)}
+.sticker{display:inline-block;background:var(--deep);color:#fff;border-radius:46px;padding:34px 60px 40px;font:900 132px/1 "Inter";letter-spacing:-.04em;box-shadow:0 30px 60px rgba(31,63,209,.28)}
+.ball{position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c9 0%,#FFE680 25%,#FFD23F 55%,#E0A800 100%);box-shadow:0 18px 30px rgba(0,0,0,.18)}
+.ring{position:absolute;border:4px dashed rgba(11,15,26,.45);border-radius:50%}
+.obj{position:absolute;filter:drop-shadow(0 30px 40px rgba(11,15,26,.18))}
+.meter{position:absolute;left:140px;width:800px}
+.meter .lab{font:800 46px "Inter";margin-bottom:16px;display:flex;justify-content:space-between}
+.meter .track{height:64px;border-radius:32px;background:rgba(11,15,26,.08);overflow:hidden}
+.meter .fill{height:100%;border-radius:32px;width:50%}
+.sel{position:absolute;border:3px dashed var(--ink);}
+.sel b{position:absolute;width:16px;height:16px;background:#fff;border:3px solid var(--ink)}
+.star{position:absolute;width:170px;height:170px}
+.colcard{position:absolute;top:470px;width:400px;height:460px;border-radius:40px;background:#fff;box-shadow:0 20px 50px rgba(11,15,26,.1);text-align:center}
+.colcard .t{font:900 50px "Inter";margin-top:24px;letter-spacing:-.02em}
+.colcard img{width:300px;margin-top:20px}
+.bar{position:absolute;bottom:0;width:230px;border-radius:26px 26px 8px 8px}
+#cap{position:absolute;left:60px;right:60px;top:1452px;height:120px;text-align:center;font:900 64px/1.15 "Inter";letter-spacing:-.02em;text-transform:uppercase;color:var(--ink)}
+#cap .w{display:inline-block;margin:0 8px;padding:2px 12px;border-radius:14px;opacity:0}
+#cap .w.on{background:var(--deep);color:#fff}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__D__" data-width="1080" data-height="1920">
+  <audio src="mix.wav" data-start="0" data-duration="__D__" data-track-index="20"></audio>
+  <div id="bg" class="clip" data-start="0" data-duration="__D__" data-track-index="0">
+    <div class="blob" id="bl1" style="width:700px;height:700px;left:-200px;top:200px;background:#9CC3FF"></div>
+    <div class="blob" id="bl2" style="width:600px;height:600px;right:-180px;top:900px;background:#FFE38A"></div>
+    <div class="blob" id="bl3" style="width:500px;height:500px;left:300px;top:1400px;background:#D9C6FF"></div>
+    <div id="grid"></div>
+    <div class="brand"><i></i>LUMEN LEARN</div>
+  </div>
+
+  <!-- S1 hook -->
+  <div id="s1" class="scene clip" data-start="0" data-duration="__D__" data-track-index="1">
+    <div class="c" style="top:120px"><span class="sticker" id="stk1">Re-reading?</span></div>
+    <div class="ball" id="ball1" style="left:800px;top:60px"></div>
+    <img class="obj" id="book1" src="img/book.png" style="left:270px;top:430px;width:540px">
+    <div class="c serif" id="s1t" style="top:960px;font-size:96px">feels <span class="blue">productive.</span></div>
+  </div>
+  <!-- S2 trap -->
+  <div id="s2" class="scene clip" data-start="0" data-duration="__D__" data-track-index="2">
+    <div class="c serif" id="s2a" style="top:180px;font-size:110px">It's mostly a</div>
+    <div class="c heavy" id="s2b" style="top:330px;font-size:420px">TRAP.</div>
+    <img class="obj" id="book2" src="img/book.png" style="left:380px;top:820px;width:320px">
+  </div>
+  <!-- S3 confidence vs memory -->
+  <div id="s3" class="scene clip" data-start="0" data-duration="__D__" data-track-index="3">
+    <div class="c" style="top:90px"><span class="geo blue" id="s3a" style="font-size:150px">research</span></div>
+    <div class="c serif" id="s3b" style="top:250px;font-size:120px">shows</div>
+    <div class="meter" id="mt1" style="top:480px"><div class="lab"><span>Confidence</span><span id="mt1v">50%</span></div><div class="track"><div class="fill" id="f1" style="background:linear-gradient(90deg,#3A86FF,#1F3FD1)"></div></div></div>
+    <div class="meter" id="mt2" style="top:700px"><div class="lab"><span>Memory</span><span id="mt2v">50%</span></div><div class="track"><div class="fill" id="f2" style="background:linear-gradient(90deg,#FFD23F,#FF9F1C)"></div></div></div>
+  </div>
+  <!-- S4 the study -->
+  <div id="s4" class="scene clip" data-start="0" data-duration="__D__" data-track-index="4">
+    <div class="c serif" id="s4a" style="top:40px;font-size:104px">In one <span class="blue">study</span></div>
+    <div class="ring" id="ring4" style="left:290px;top:210px;width:500px;height:500px"></div>
+    <img class="obj" id="fc4" src="img/flashcard.png" style="left:340px;top:250px;width:400px">
+    <div class="c heavy" id="n40" style="top:730px;font-size:230px;background:linear-gradient(180deg,#FFB443,#FF7A1C);-webkit-background-clip:text;color:transparent">0</div>
+    <div class="c serif" id="s4b" style="top:960px;font-size:80px">foreign words</div>
+    <div class="colcard" id="colA" style="left:50px"><div class="t">GROUP A</div><img src="img/book.png"><div class="serif" style="font-size:66px">re-read</div></div>
+    <div class="colcard" id="colB" style="left:630px"><div class="t blue">GROUP B</div><img src="img/flashcard.png"><div class="serif" style="font-size:66px">self-test</div></div>
+    <div class="c heavy" id="vs" style="top:640px;font-size:110px">VS</div>
+  </div>
+  <!-- S5 results -->
+  <div id="s5" class="scene clip" data-start="0" data-duration="__D__" data-track-index="5">
+    <div class="c serif" id="s5a" style="top:40px;font-size:120px">A week <span class="blue">later?</span></div>
+    <div id="chart" style="position:absolute;left:190px;top:300px;width:700px;height:620px">
+      <div class="bar" id="barA" style="left:60px;height:0;background:linear-gradient(180deg,#FFD23F,#FF9F1C)"></div>
+      <div class="bar" id="barB" style="left:400px;height:0;background:linear-gradient(180deg,#3A86FF,#1F3FD1)"></div>
+      <div class="heavy" id="vA" style="position:absolute;left:60px;width:230px;text-align:center;font-size:86px;bottom:225px;opacity:0">≈33%</div>
+      <div class="heavy blue" id="vB" style="position:absolute;left:400px;width:230px;text-align:center;font-size:130px;bottom:520px;opacity:0">0%</div>
+      <svg id="arrow" width="700" height="620" style="position:absolute;left:0;top:0;overflow:visible"><path id="arrP" d="M300,392 C330,330 355,260 392,178" fill="none" stroke="#0B0F1A" stroke-width="6" stroke-linecap="round"/><path id="arrH" d="M368,186 L393,172 L402,199" fill="none" stroke="#0B0F1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></svg>
+    </div>
+    <div class="serif" style="position:absolute;left:190px;width:290px;text-align:center;top:940px;font-size:64px">re-readers</div>
+    <div class="serif blue" style="position:absolute;left:530px;width:290px;text-align:center;top:940px;font-size:64px">testers</div>
+  </div>
+  <!-- S6 active recall -->
+  <div id="s6" class="scene clip" data-start="0" data-duration="__D__" data-track-index="6">
+    <div class="c serif" id="s6a" style="top:40px;font-size:100px">That's</div>
+    <div class="c heavy blue" id="s6b" style="top:160px;font-size:190px">ACTIVE<br>RECALL</div>
+    <div class="sel" id="sel6" style="left:250px;top:150px;width:580px;height:370px"><b style="left:-10px;top:-10px"></b><b style="right:-10px;top:-10px"></b><b style="left:-10px;bottom:-10px"></b><b style="right:-10px;bottom:-10px"></b></div>
+    <div class="ring" id="ring6" style="left:310px;top:580px;width:460px;height:460px"></div>
+    <img class="obj" id="book6" src="img/book.png" style="left:330px;top:640px;width:420px">
+    <img class="obj" id="brain6" src="img/brain.png" style="left:350px;top:610px;width:380px;opacity:0">
+    <svg class="star" id="star6" viewBox="0 0 100 100" style="left:820px;top:560px"><path d="M50,0 C54,38 62,46 100,50 C62,54 54,62 50,100 C46,62 38,54 0,50 C38,46 46,38 50,0Z" fill="#3A86FF"/></svg>
+  </div>
+  <!-- S7 stick -->
+  <div id="s7" class="scene clip" data-start="0" data-duration="__D__" data-track-index="7">
+    <div class="c serif" id="s7a" style="top:80px;font-size:120px">It feels <span class="blue">harder…</span></div>
+    <div class="c serif" id="s7b" style="top:260px;font-size:84px">and that's what makes it</div>
+    <div class="c heavy" id="s7c" style="top:390px;font-size:300px">STICK.</div>
+    <img class="obj" id="tgt" src="img/target.png" style="left:330px;top:700px;width:420px">
+    <svg class="star" id="star7" viewBox="0 0 100 100" style="left:90px;top:700px;width:130px;height:130px"><path d="M50,0 C54,38 62,46 100,50 C62,54 54,62 50,100 C46,62 38,54 0,50 C38,46 46,38 50,0Z" fill="#FFD23F"/></svg>
+  </div>
+  <!-- S8 CTA -->
+  <div id="s8" class="scene clip" data-start="0" data-duration="__D__" data-track-index="8">
+    <div class="c" style="top:200px"><span class="sticker" id="stk8">Save this</span></div>
+    <div class="ball" id="ball8" style="left:780px;top:140px"></div>
+    <div class="c serif" id="s8a" style="top:470px;font-size:96px">quiz yourself</div>
+    <div class="c serif" id="s8b" style="top:590px;font-size:96px">before you <span class="blue">re-read.</span></div>
+    <img class="obj" id="fc8" src="img/flashcard.png" style="left:390px;top:760px;width:300px">
+  </div>
+
+  <div id="cap" class="clip" data-start="0" data-duration="__D__" data-track-index="9"></div>
+</div>
+<script>
+const D=__D__, W=__WORDS__;
+const tl=gsap.timeline({paused:true});
+const scene=(id,a,b)=>{tl.set(id,{opacity:1},a);tl.set(id,{opacity:0},b);};
+const blurIn=(sel,t,d=.45)=>tl.fromTo(sel,{opacity:0,filter:"blur(24px)",x:-60},{opacity:1,filter:"blur(0px)",x:0,duration:d,ease:"power3.out"},t);
+const popIn=(sel,t,from={scale:.3})=>tl.fromTo(sel,{opacity:0,...from},{opacity:1,scale:1,y:0,x:0,rotation:0,duration:.45,ease:"back.out(1.8)"},t);
+const slam=(sel,t)=>tl.fromTo(sel,{opacity:0,scale:2.2,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.28,ease:"power4.out"},t);
+const float=(sel,t,d)=>tl.to(sel,{y:-18,duration:1.3,ease:"sine.inOut",yoyo:true,repeat:Math.max(0,Math.floor(d/1.3)-1)},t);
+const count=(el,from,to,t,d,suffix="")=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)+suffix}},t);};
+const outAll=(sel,t)=>tl.to(sel,{opacity:0,y:-30,filter:"blur(10px)",duration:.25,ease:"power2.in"},t);
+
+/* background drift */
+tl.to("#bl1",{x:160,y:120,duration:D,ease:"sine.inOut"},0);
+tl.to("#bl2",{x:-180,y:-200,duration:D,ease:"sine.inOut"},0);
+tl.to("#bl3",{x:120,y:-260,duration:D,ease:"sine.inOut"},0);
+
+/* S1 */
+scene("#s1",0,3.9);
+popIn("#stk1",0.15,{scale:.2,rotation:-8});
+tl.fromTo("#ball1",{y:-500,opacity:1},{y:0,duration:.55,ease:"bounce.out"},0.3);
+tl.to("#ball1",{rotation:360,duration:3,ease:"none"},0.3);
+popIn("#book1",0.9,{scale:.6,y:80});
+float("#book1",1.4,2.4);
+blurIn("#s1t",1.44);
+outAll(["#stk1","#ball1","#book1","#s1t"],3.6);
+
+/* S2 */
+scene("#s2",3.9,6.35);
+blurIn("#s2a",4.5);
+slam("#s2b",5.42);
+tl.to("#s2b",{x:"random(-14,14)",duration:.04,repeat:7,yoyo:true},5.7);
+tl.fromTo("#book2",{opacity:0,y:-300,rotation:-30},{opacity:1,y:0,rotation:12,duration:.5,ease:"bounce.out"},5.5);
+outAll(["#s2a","#s2b","#book2"],6.1);
+
+/* S3 */
+scene("#s3",6.35,12.05);
+blurIn("#s3a",6.38); blurIn("#s3b",6.95);
+popIn("#mt1",7.4,{y:60,scale:.95}); popIn("#mt2",7.6,{y:60,scale:.95});
+tl.to("#f1",{width:"96%",duration:1.1,ease:"power3.out"},8.8); count(document.getElementById("mt1v"),50,96,8.8,1.1,"%");
+tl.to("#mt1",{scale:1.05,duration:.2,yoyo:true,repeat:1},8.8);
+tl.to("#f2",{width:"18%",duration:1.0,ease:"power3.out"},11.36); count(document.getElementById("mt2v"),50,18,11.36,1.0,"%");
+tl.to("#mt2",{x:"random(-10,10)",duration:.05,repeat:5,yoyo:true},11.4);
+outAll(["#s3a","#s3b","#mt1","#mt2"],11.85);
+
+/* S4 */
+scene("#s4",12.05,21.8);
+tl.set(["#colA","#colB","#vs"],{opacity:0},0);
+blurIn("#s4a",12.39);
+tl.fromTo("#ring4",{opacity:0,scale:.6,rotation:-90},{opacity:1,scale:1,rotation:0,duration:.6,ease:"power3.out"},13.4);
+tl.to("#ring4",{rotation:90,duration:4,ease:"none"},14);
+popIn("#fc4",13.5,{scale:.4,rotation:-20});
+float("#fc4",14,3);
+tl.set("#n40",{opacity:1},14.2); count(document.getElementById("n40"),0,40,14.24,.8);
+blurIn("#s4b",14.7);
+outAll(["#ring4","#fc4","#n40","#s4b"],17.3);
+popIn("#colA",17.6,{y:120,scale:.9});
+popIn("#colB",17.75,{y:120,scale:.9});
+popIn("#vs",17.9,{scale:2});
+tl.to("#colA",{scale:1.06,duration:.25,yoyo:true,repeat:1},18.45);
+tl.to("#colB",{scale:1.06,duration:.25,yoyo:true,repeat:1},20.35);
+outAll(["#s4a","#colA","#colB","#vs"],21.55);
+
+/* S5 */
+scene("#s5",21.8,28.15);
+blurIn("#s5a",21.88);
+tl.to("#barA",{height:"33%",duration:.8,ease:"power3.out"},24.4);
+tl.to("#vA",{opacity:1,duration:.2},24.8);
+tl.to("#barB",{height:"80%",duration:1.0,ease:"power3.out"},26.6);
+tl.to("#vB",{opacity:1,duration:.15},26.6); count(document.getElementById("vB"),0,80,26.6,1.0,"%");
+(()=>{const p=document.getElementById("arrP");const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;tl.to(p,{strokeDashoffset:0,duration:.7,ease:"power2.out"},26.95);tl.to("#arrH",{attr:{opacity:1},duration:.1},27.6);})();
+outAll(["#s5a","#chart"],27.95);
+
+/* S6 */
+scene("#s6",28.15,33.3);
+tl.set("#brain6",{opacity:0},0);
+blurIn("#s6a",28.4);
+slam("#s6b",28.72);
+tl.fromTo("#sel6",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.3},29.0);
+tl.fromTo("#ring6",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.5,ease:"power3.out"},29.4);
+tl.to("#ring6",{rotation:120,duration:4,ease:"none"},29.4);
+popIn("#book6",29.5,{scale:.5});
+tl.to("#book6",{scaleX:0,duration:.25,ease:"power2.in"},30.3);   // "close the book"
+tl.set("#brain6",{opacity:1},30.55);
+tl.fromTo("#brain6",{scale:.3},{scale:1,duration:.45,ease:"back.out(2.5)"},30.55);
+tl.to("#brain6",{y:-30,scale:1.08,duration:.35,yoyo:true,repeat:1},31.15);
+tl.fromTo("#star6",{opacity:0,scale:0,rotation:-90,x:-300},{opacity:1,scale:1,rotation:0,x:0,duration:.6,ease:"back.out(2)"},31.2);
+tl.to("#star6",{rotation:180,duration:2,ease:"none"},31.8);
+outAll(["#s6a","#s6b","#sel6","#ring6","#brain6","#star6"],33.1);
+
+/* S7 */
+scene("#s7",33.3,38.15);
+blurIn("#s7a",33.95);
+blurIn("#s7b",35.25);
+slam("#s7c",37.27);
+tl.fromTo("#tgt",{opacity:0,scale:.4,rotation:-40},{opacity:1,scale:1,rotation:0,duration:.5,ease:"back.out(2)"},35.5);
+tl.to("#tgt",{scale:1.1,duration:.12,yoyo:true,repeat:1},37.27);
+tl.fromTo("#star7",{opacity:0,scale:0},{opacity:1,scale:1,rotation:180,duration:.6,ease:"back.out(2)"},37.35);
+outAll(["#s7a","#s7b","#s7c","#tgt","#star7"],37.95);
+
+/* S8 */
+scene("#s8",38.15,D);
+popIn("#stk8",38.6,{scale:.2,rotation:8});
+tl.fromTo("#ball8",{y:-500,opacity:1},{y:0,duration:.55,ease:"bounce.out"},38.75);
+tl.to("#ball8",{rotation:-360,duration:3,ease:"none"},38.75);
+blurIn("#s8a",39.37); blurIn("#s8b",40.2);
+popIn("#fc8",40.6,{scale:.4,rotation:20});
+float("#fc8",41.1,1.6);
+
+/* captions: <=3 words per chunk */
+const cap=document.getElementById("cap"); const chunks=[]; let cur=[];
+W.forEach((w,i)=>{cur.push(i); if(cur.length===3||/[.,!?…]$/.test(w[0])||i===W.length-1){chunks.push(cur);cur=[];}});
+chunks.forEach((ids,ci)=>{const box=document.createElement("div");box.style.cssText="position:absolute;left:0;right:0;top:0;opacity:0";
+  ids.forEach(i=>{const s=document.createElement("span");s.className="w";s.id="cw"+i;s.textContent=W[i][0].replace(/\.\.\.$/,"…");box.appendChild(s);});
+  cap.appendChild(box);
+  const a=W[ids[0]][1]-.04, b=ci<chunks.length-1?W[chunks[ci+1][0]][1]-.04:D;
+  tl.set(box,{opacity:1},a); tl.set(box,{opacity:0},b);
+  ids.forEach(i=>{tl.fromTo("#cw"+i,{opacity:0,y:16,filter:"blur(6px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.14},W[i][1]-.02);
+    tl.set("#cw"+i,{className:"w on"},W[i][1]); tl.set("#cw"+i,{className:"w"},Math.max(W[i][2],W[i][1]+.12));});
+});
+tl.set({},{},D);
+window.__timelines["main"]=tl; tl.seek(0);
+</script>
+</body>
+</html>

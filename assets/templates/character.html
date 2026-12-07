@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="gsap.min.js"></script>
+<script src="nova.js"></script>
+<style>
+@font-face{font-family:"Chalk";src:url(fonts/cabin-sketch-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Mont";src:url(fonts/montserrat-latin-900-normal.woff2) format("woff2");font-weight:900}
+@font-face{font-family:"Mont";src:url(fonts/montserrat-latin-800-normal.woff2) format("woff2");font-weight:800}
+@font-face{font-family:"Hand";src:url(fonts/caveat-latin-700-normal.woff2) format("woff2");font-weight:700}
+:root{--y:#FFD23F;--b:#3A86FF;--ink:#0B0F1A;--chalk:#F3F1E8}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Chalk",sans-serif;color:var(--chalk)}
+#board{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 35%,#16203a 0%,#0e1424 55%,#0B0F1A 100%)}
+#grid{position:absolute;inset:0;opacity:.07;background-image:
+  linear-gradient(var(--b) 1px,transparent 1px),linear-gradient(90deg,var(--b) 1px,transparent 1px);background-size:60px 60px}
+#dust{position:absolute;inset:0;opacity:.22}
+.brand{position:absolute;top:236px;left:60px;font:800 30px "Mont";letter-spacing:.14em;color:var(--y);display:flex;gap:12px;align-items:center}
+.brand i{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--y);box-shadow:0 0 18px var(--y)}
+.scene{position:absolute;left:0;top:300px;width:1080px;height:760px;opacity:0}
+.h{position:absolute;left:0;width:100%;text-align:center;line-height:1;white-space:nowrap}
+.y{color:var(--y)} .bl{color:var(--b)}
+.big{font-size:150px} .mid{font-size:104px} .sm{font-size:76px}
+.hand{font-family:"Hand"}
+.stamp{display:inline-block;padding:14px 34px;border:8px solid var(--b);border-radius:18px;color:var(--b)}
+.card{position:absolute;width:200px;height:120px;border:5px solid var(--chalk);border-radius:14px;font-size:64px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04)}
+#cap{position:absolute;left:60px;right:60px;top:1452px;text-align:center;font:900 66px/1.15 "Mont";color:#fff;
+  paint-order:stroke fill;-webkit-text-stroke:12px #000;text-transform:uppercase}
+#cap .w{display:inline-block;margin:0 9px;opacity:0}
+#cap .w.on{color:var(--y)}
+#nova{position:absolute;left:36px;top:968px;width:380px;height:472px}
+svg text{font-family:"Hand"}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__D__" data-width="1080" data-height="1920">
+  <audio id="mix" src="mix.wav" data-start="0" data-duration="__D__" data-track-index="9"></audio>
+
+  <div id="board" class="clip" data-start="0" data-duration="__D__" data-track-index="0">
+    <div id="grid"></div>
+    <svg id="dust" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.18"/></filter><rect width="1080" height="1920" filter="url(#n)"/></svg>
+    <div class="brand"><i></i>LUMEN LEARN</div>
+  </div>
+
+  <!-- SVG defs shared -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs><filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4"/></filter></defs>
+  </svg>
+
+  <!-- S1 hook -->
+  <div id="s1" class="scene clip" data-start="0" data-duration="__D__" data-track-index="1">
+    <div class="h mid" id="s1a" style="top:40px">YOUR BRAIN IS</div>
+    <div class="h big y" id="s1b" style="top:170px">DELETING</div>
+    <div class="h mid" id="s1c" style="top:350px">WHAT YOU STUDIED</div>
+    <div class="h" style="top:520px"><span class="stamp mid" id="s1d">ON PURPOSE.</span></div>
+  </div>
+  <!-- S2 -->
+  <div id="s2" class="scene clip" data-start="0" data-duration="__D__" data-track-index="2">
+    <div class="h mid" style="top:120px" id="s2a">NOT BECAUSE YOU'RE</div>
+    <div class="h y" style="top:270px;font-size:118px" id="s2b">BAD AT STUDYING</div>
+    <svg style="position:absolute;left:0;top:0" width="1080" height="760"><path id="s2x" d="M120,290 L960,410 M130,420 L950,280" stroke="#3A86FF" stroke-width="16" stroke-linecap="round" fill="none" filter="url(#chalk)"/></svg>
+  </div>
+  <!-- S3 Ebbinghaus -->
+  <div id="s3" class="scene clip" data-start="0" data-duration="__D__" data-track-index="3">
+    <div class="h" style="top:0px;font-size:230px" id="s3a"><span class="y">1885</span></div>
+    <div class="h hand" style="top:250px;font-size:96px" id="s3b">Hermann Ebbinghaus</div>
+    <div id="cards"></div>
+    <div class="h hand bl" style="top:690px;font-size:64px" id="s3c">test… test… test…</div>
+  </div>
+  <!-- S4-S6 graph -->
+  <div id="s4" class="scene clip" data-start="0" data-duration="__D__" data-track-index="4">
+    <div class="h mid y" style="top:0" id="g_title">THE FORGETTING CURVE</div>
+    <div class="h mid" style="top:0" id="g_title2"><span class="y">REVIEW</span> = <span class="bl">RESET</span></div>
+    <svg id="graph" style="position:absolute;left:60px;top:130px" width="960" height="630" viewBox="0 0 960 630"></svg>
+  </div>
+  <!-- S5 twist -->
+  <div id="s5" class="scene clip" data-start="0" data-duration="__D__" data-track-index="5">
+    <div class="h mid" style="top:150px" id="s5a">BUT HERE'S THE</div>
+    <div class="h y" style="top:280px;font-size:220px" id="s5b">TWIST</div>
+    <div class="h" style="top:60px;font-size:84px" id="s5c">EVERY TIME YOU PULL IT</div>
+    <div class="h y" style="top:200px;font-size:260px" id="s5d">OUT</div>
+    <div class="h sm bl" style="top:480px" id="s5e">OF YOUR HEAD…</div>
+  </div>
+  <!-- S6 payoff text -->
+  <div id="s6" class="scene clip" data-start="0" data-duration="__D__" data-track-index="6">
+    <div class="h mid" style="top:150px" id="s6a">SAME STUDY HOURS.</div>
+    <div class="h y" style="top:300px;font-size:150px" id="s6b">WAY MORE</div>
+    <div class="h y" style="top:460px;font-size:150px" id="s6c">STICKS.</div>
+  </div>
+  <!-- S7 CTA -->
+  <div id="s7" class="scene clip" data-start="0" data-duration="__D__" data-track-index="7">
+    <div id="cta1" style="position:absolute;left:90px;top:80px;display:flex;align-items:center;gap:40px">
+      <svg width="170" height="210" viewBox="0 0 170 210"><path d="M20,10 H150 V200 L85,150 L20,200 Z" fill="rgba(255,210,63,.18)" stroke="#FFD23F" stroke-width="12" stroke-linejoin="round" filter="url(#chalk)"/></svg>
+      <div><div style="font-size:120px" class="y">SAVE</div><div class="hand" style="font-size:70px">for exam week</div></div>
+    </div>
+    <div id="cta2" style="position:absolute;left:90px;top:400px;display:flex;align-items:center;gap:40px">
+      <svg width="170" height="170" viewBox="0 0 170 170"><path d="M10,80 L160,10 L110,160 L80,100 Z M80,100 L160,10" fill="rgba(58,134,255,.18)" stroke="#3A86FF" stroke-width="12" stroke-linejoin="round" filter="url(#chalk)"/></svg>
+      <div><div style="font-size:120px" class="bl">SEND</div><div class="hand" style="font-size:66px">to the friend who crams</div></div>
+    </div>
+  </div>
+
+  <!-- Nova -->
+  <div id="nova" class="clip" data-start="0" data-duration="__D__" data-track-index="8"><!--NOVA_RIG--></div>
+
+  <div id="cap" class="clip" data-start="0" data-duration="__D__" data-track-index="10"></div>
+</div>
+
+<script>
+const D = __D__;
+const W = __WORDS__;
+const tl = gsap.timeline({ paused: true });
+const NS = "http://www.w3.org/2000/svg";
+const pop = (sel, t, from={scale:.4,opacity:0}) => tl.fromTo(sel, from, {scale:1,opacity:1,y:0,rotation:from.rotation?0:undefined,duration:.32,ease:"back.out(2.2)"}, t);
+const fadeIn = (sel,t,dur=.2)=>tl.fromTo(sel,{opacity:0},{opacity:1,duration:dur},t);
+const scene = (id,a,b)=>{tl.set(id,{opacity:1},a);tl.set(id,{opacity:0},b);};
+const draw = (el,t,dur,ease="power1.inOut")=>{const L=el.getTotalLength();el.style.strokeDasharray=L;el.style.strokeDashoffset=L;tl.to(el,{strokeDashoffset:0,duration:dur,ease},t);};
+
+/* ---------- scenes ---------- */
+scene("#s1",0,4.55);
+pop("#s1a",0.35,{opacity:0,y:30,scale:.9});
+pop("#s1b",0.94,{scale:1.8,opacity:0});
+tl.to("#s1b",{x:"random(-6,6)",duration:.06,repeat:5,yoyo:true},1.3);
+pop("#s1c",1.8,{opacity:0,y:30,scale:.9});
+tl.to("#s1c",{opacity:.25,filter:"blur(3px)",duration:.8,ease:"power2.in"},2.5);
+pop("#s1d",3.7,{scale:2.6,opacity:0,rotation:-14});
+tl.set("#s1d",{rotation:-6},4.0);
+tl.to("#s1",{x:14,duration:.04,repeat:5,yoyo:true},3.72);
+
+scene("#s2",4.55,7.8);
+pop("#s2a",4.6,{opacity:0,y:40,scale:.9});
+pop("#s2b",6.4,{opacity:0,scale:.7});
+draw(document.getElementById("s2x"),6.62,.45);
+
+scene("#s3",7.8,15.5);
+pop("#s3a",8.12,{scale:.2,opacity:0});
+tl.to("#s3a",{y:-10,scale:.86,duration:.6,ease:"power2.out"},10.2);
+pop("#s3b",10.44,{opacity:0,y:40,scale:.9});
+const syl=["DAX","BOK","YAT","ZIF","WUX","QEP","MUV","TOL"]; const cards=document.getElementById("cards");
+syl.forEach((s,i)=>{const c=document.createElement("div");c.className="card";c.textContent=s;
+  c.style.left=(70+(i%4)*240)+"px";c.style.top=(400+Math.floor(i/4)*150)+"px";c.style.transform=`rotate(${[-4,3,-2,5,2,-5,4,-3][i]}deg)`;cards.appendChild(c);
+  tl.fromTo(c,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.28,ease:"back.out(2.5)"},12.86+i*.11);});
+fadeIn("#s3c",14.5,.3);
+
+/* graph */
+const G=document.getElementById("graph");
+const X=d=>110+d*100, Y=m=>540-m*4.7;
+const mk=(tag,attrs,parent=G)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;};
+const gC=mk("g",{filter:"url(#chalk)",fill:"none","stroke-linecap":"round","stroke-linejoin":"round"});
+const axis=mk("path",{d:`M${X(0)},${Y(105)} L${X(0)},${Y(0)} L${X(8.2)},${Y(0)}`,stroke:"#F3F1E8","stroke-width":7},gC);
+const lblY=mk("text",{x:20,y:Y(108),fill:"#F3F1E8","font-size":44},G);lblY.textContent="memory";
+const lblX=mk("text",{x:X(7.2),y:Y(0)+62,fill:"#F3F1E8","font-size":44},G);lblX.textContent="days";
+[1,3,7].forEach(d=>{const t=mk("text",{x:X(d)-12,y:Y(0)+52,fill:"#9aa4b8","font-size":40,class:"tick"},G);t.textContent=d;});
+const path=(f,a,b,n=60)=>{let s="";for(let i=0;i<=n;i++){const d=a+(b-a)*i/n;s+=(i?"L":"M")+X(d).toFixed(1)+","+Y(f(d)).toFixed(1);}return s;};
+const forget=d=>18+82*Math.exp(-d/0.55);
+const c1=mk("path",{d:path(forget,0,8.2,90),stroke:"#FFD23F","stroke-width":10},gC);
+const dot=mk("circle",{cx:X(1),cy:Y(forget(1)),r:16,fill:"#FFD23F",stroke:"none"},G);
+const gone=mk("text",{x:X(1)+40,y:Y(forget(1))-40,fill:"#FFD23F","font-size":60},G);gone.textContent="most of it… gone";
+const flat=d=>45+55*Math.exp(-d/3.2);
+const c2=mk("path",{d:path(flat,0,8.2,90),stroke:"#3A86FF","stroke-width":10,"stroke-dasharray":"none"},gC);
+// spaced review sawtooth
+const segs=[[d=>100*Math.exp(-d/0.9),0,1],[d=>100*Math.exp(-(d-1)/2.3),1,3],[d=>100*Math.exp(-(d-3)/6),3,7],[d=>100*Math.exp(-(d-7)/16),7,8.2]];
+const saw=segs.map(([f,a,b],i)=>mk("path",{d:(i? `M${X(a)},${Y(segs[i-1][0](a))} L${X(a)},${Y(100)} `:"")+path(f,a,b,40).replace(/^M/,i?"L":"M"),stroke:"#3A86FF","stroke-width":10},gC));
+const rv=[1,3,7].map(d=>{const t=mk("text",{x:X(d)-50,y:Y(100)-24,fill:"#3A86FF","font-size":46},G);t.textContent="review";return t;});
+[lblY,lblX,dot,gone,...document.querySelectorAll(".tick"),...rv].forEach(e=>e.setAttribute("opacity",0));
+
+scene("#s4",15.5,21.5); tl.set("#s4",{opacity:1},27.25); tl.set("#s4",{opacity:0},35.5-0.01);
+tl.set("#g_title",{opacity:0},0); tl.set("#g_title2",{opacity:0},0);
+draw(axis,15.6,.5);
+tl.to([lblY,lblX,...document.querySelectorAll(".tick")],{attr:{opacity:1},duration:.3},15.9);
+draw(c1,16.45,2.4,"power2.out");
+tl.to(dot,{attr:{opacity:1},duration:.15},16.82);
+tl.fromTo(dot,{attr:{r:4}},{attr:{r:16},duration:.3,ease:"back.out(3)"},16.82);
+tl.to(gone,{attr:{opacity:1},duration:.25},18.32);
+pop("#g_title",20.28,{opacity:0,scale:.6});
+// return after twist: curve flattens
+tl.set(gone,{attr:{opacity:0}},27.25);
+tl.set(c2,{attr:{opacity:0}},0);
+tl.set(c2,{attr:{opacity:1}},27.3);
+draw(c2,27.33,1.2,"power2.out");
+tl.to(c1,{attr:{opacity:.25},duration:.4},27.4);
+// spaced review
+tl.to([c2,dot],{attr:{opacity:0},duration:.25},28.7);
+tl.to("#g_title",{opacity:0,duration:.2},28.7);
+pop("#g_title2",28.75,{opacity:0,scale:.6});
+saw.forEach(p=>p.setAttribute("opacity",0));
+const st=[28.75,29.6,30.79,31.9], du=[.7,1.0,1.0,.8];
+saw.forEach((p,i)=>{tl.set(p,{attr:{opacity:1}},st[i]);draw(p,st[i],du[i],"power1.out");});
+rv.forEach((t,i)=>tl.fromTo(t,{attr:{opacity:0}},{attr:{opacity:1},duration:.2},st[i+1]));
+
+scene("#s5",21.5,27.25);
+tl.set(["#s5c","#s5d","#s5e"],{opacity:0},0);
+pop("#s5a",21.75,{opacity:0,y:30,scale:.9});
+pop("#s5b",22.3,{scale:2.4,opacity:0,rotation:8});
+tl.to("#s5b",{x:"random(-10,10)",skewX:"random(-12,12)",duration:.05,repeat:7,yoyo:true},22.32);
+tl.to(["#s5a","#s5b"],{opacity:0,duration:.15},24.0);
+pop("#s5c",24.15,{opacity:0,y:30,scale:.9});
+pop("#s5d",26.12,{scale:.2,opacity:0});
+tl.to("#s5d",{y:-30,duration:.4,ease:"power2.out"},26.3);
+fadeIn("#s5e",26.6,.2);
+
+scene("#s6",32.3,35.55);
+tl.set(["#s6a","#s6b","#s6c"],{opacity:0},0);
+pop("#s6a",32.4,{opacity:0,y:30,scale:.9});
+pop("#s6b",34.1,{opacity:0,scale:1.8});
+pop("#s6c",34.9,{opacity:0,scale:1.8});
+// hide graph texts while s6 shows: graph goes faint
+tl.to("#s4",{opacity:0,duration:.2},32.3);
+
+scene("#s7",35.55,D);
+tl.set(["#cta1","#cta2"],{opacity:0},0);
+pop("#cta1",36.1,{opacity:0,x:-80,scale:.9});
+pop("#cta2",37.7,{opacity:0,x:-80,scale:.9});
+tl.to("#cta1",{scale:1.04,duration:.25,yoyo:true,repeat:1},37.0);
+tl.to("#cta2",{scale:1.04,duration:.25,yoyo:true,repeat:1},38.85);
+
+/* ---------- Nova ---------- */
+novaAnimate(tl, W, D, { gestures: [
+  [0.9,"point"],[2.0,"rest"],[3.7,"surprised"],[3.75,"pointHigh"],[4.6,"center"],[4.6,"rest"],
+  [5.28,"shake"],[8.1,"look"],[8.15,"point"],[9.6,"rest"],[12.86,"look"],[14.6,"center"],
+  [16.5,"point"],[16.5,"look"],[18.3,"surprised"],[19.3,"center"],[19.4,"rest"],
+  [22.25,"excited"],[23.6,"center"],[24.2,"think"],[26.1,"pointHigh"],[26.1,"surprised"],[27.4,"center"],[27.4,"point"],
+  [29.6,"tap"],[30.79,"tap"],[31.9,"tap"],[32.6,"rest"],[34.1,"jump"],[34.1,"happy"],[35.6,"center"],
+  [36.1,"pointHigh"],[37.2,"rest"],[37.7,"point"],[38.9,"happy"],[40.4,"rest"]]});
+
+/* ---------- captions (chunks of <=3 words, break on punctuation) ---------- */
+const cap=document.getElementById("cap"); const chunks=[]; let cur=[];
+W.forEach((w,i)=>{cur.push(i); if(cur.length===3 || /[.,!?…]$|\.\.\.$/.test(w[0]) || i===W.length-1){chunks.push(cur);cur=[];}});
+chunks.forEach((ids,ci)=>{const box=document.createElement("div");box.style.position="absolute";box.style.left=0;box.style.right=0;box.style.top=0;box.style.opacity=0;
+  ids.forEach(i=>{const s=document.createElement("span");s.className="w";s.textContent=W[i][0].replace(/\.\.\.$/,"…");s.id="cw"+i;box.appendChild(s);});
+  cap.appendChild(box);
+  const start=W[ids[0]][1]-.04, end= ci<chunks.length-1 ? W[chunks[ci+1][0]][1]-.04 : D;
+  tl.set(box,{opacity:1},start); tl.set(box,{opacity:0},end);
+  ids.forEach(i=>{tl.fromTo("#cw"+i,{opacity:0,y:18,scale:.85},{opacity:1,y:0,scale:1,duration:.12,ease:"back.out(3)"},W[i][1]-.02);
+    tl.set("#cw"+i,{className:"w on"},W[i][1]); tl.set("#cw"+i,{className:"w"},Math.max(W[i][2],W[i][1]+.12));});
+});
+
+tl.set({}, {}, D);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

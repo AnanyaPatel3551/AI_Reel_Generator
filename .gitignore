@@ -1,0 +1,13 @@
+# Secrets (never commit API keys)
+.env
+.env.*
+
+# Local runtime dependencies, copied kit, and rendered outputs
+work/
+node_modules/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+

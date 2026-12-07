@@ -1,0 +1,33 @@
+{
+  "client": "lumen-learn",
+  "name": "Lumen Learn",
+  "what": "An AI tutor app that helps high-school and college students master STEM for exams.",
+  "audience": "Students 16-22",
+  "voice_and_tone": "Energetic, smart-friend tone, never preachy. Short sentences, a little playful, always useful.",
+  "palette": {"yellow": "#FFD23F", "blue": "#3A86FF", "ink": "#0B0F1A", "deep_blue": "#1F3FD1", "paper": "#F3F2EE"},
+  "character": {
+    "name": "Nova",
+    "description": "Friendly yellow light-bulb mascot with big expressive eyes, blue screw base, small arms and legs, holding a pointer stick.",
+    "rig": "nova_rig.svg + nova.js (shared by every character Reel)"
+  },
+  "hard_mode": "Every Reel builds at least one live diagram or equation (SVG or KaTeX) in sync with the voice. The script step fact-checks and lists sources in the storyboard.",
+  "elevenlabs": {
+    "tts_model": "eleven_v3",
+    "voice_id": "TtRFBnwQdH1k01vR0hMz",
+    "voice_name": "Arthur - Energetic American Male Narrator",
+    "music": {
+      "character": "Upbeat lo-fi study beat with plucky marimba and soft electric piano, warm vinyl texture, snappy hi-hats and a light kick, steady 100 BPM, bright, curious and playful, instrumental with no vocals, consistent energy for about 45 seconds.",
+      "motion": "Minimal modern electronic background track, clean plucky synth arpeggio, soft sub bass, crisp light percussion with finger snaps, airy pads, 110 BPM, confident, curious and sleek, instrumental only with no vocals, steady energy for about 45 seconds."
+    },
+    "sfx": {
+      "whoosh": "Fast airy whoosh transition, short and crisp",
+      "chalk": "Chalk writing quickly on a blackboard, close-mic scratchy strokes, about two seconds",
+      "pop": "Bright cartoon pop, short bubbly transient",
+      "ding": "Clean bell ding, single bright chime, short decay",
+      "riser": "Short rising synth riser building tension, about one and a half seconds",
+      "glitch": "Quick digital glitch stutter, short glitchy burst"
+    }
+  },
+  "hashtags": {"brand": "#LumenLearn", "pool": ["#StudyTips", "#ActiveRecall", "#ExamPrep", "#STEM", "#StudyHacks", "#LearnOnInstagram"]},
+  "safe_zone": {"top_px": 260, "bottom_px": 1500}
+}
